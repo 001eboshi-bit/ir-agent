@@ -1,0 +1,53 @@
+name: IR Agent
+
+on:
+  schedule:
+    # 平日 UTC 10:00 = JST 19:00
+    - cron: "0 10 * * 1-5"
+  workflow_dispatch:
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore processed IDs cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/processed_ids.json
+          key: processed-ids-${{ github.run_id }}
+          restore-keys: |
+            processed-ids-
+
+      - name: Run IR Agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+          VAULT_DIR: ./obsidian_vault
+        run: python ir_agent.py
+
+      - name: Commit and push results
+        run: |
+          git config user.name "IR Agent Bot"
+          git config user.email "ir-agent@github-actions"
+          git add obsidian_vault/ .cache/ || true
+          if git diff --cached --quiet; then
+            echo "変更なし。コミットをスキップします。"
+          else
+            git commit -m "chore: IR情報更新 $(date +'%Y-%m-%d')"
+            git push
+          fi
