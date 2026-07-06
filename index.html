@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPlus（エデュプラス）| バイリンガルの子どもの「ことばの根っこ」を育てる</title>
+<meta name="description" content="EduPlusは、海外で育つバイリンガルの子どもたちが母語・継承語と文化を「あそぶように」学べる場と学習ツールを提供します。学習科学・行動経済学と、伝統的な学びとデジタルの融合。">
+<style>
+  :root {
+    --ink: #1f3a34;
+    --ink-soft: #4a625c;
+    --teal: #0e6e5c;
+    --teal-dark: #0a5647;
+    --coral: #f2704f;
+    --coral-soft: #fde4dc;
+    --sun: #f5b942;
+    --cream: #fdf9f2;
+    --paper: #ffffff;
+    --sand: #f4ecdd;
+    --line: #e5dcc9;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(31, 58, 52, 0.08);
+    font-size: 16px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; }
+  a { color: var(--teal); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 88px 0; }
+  h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    margin-bottom: 16px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--coral);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .lead { color: var(--ink-soft); max-width: 640px; }
+  .center { text-align: center; }
+  .center .lead { margin: 0 auto; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(253, 249, 242, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    font-weight: 800; font-size: 1.3rem; letter-spacing: 0.02em;
+    color: var(--ink); text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .logo-mark {
+    width: 30px; height: 30px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--teal) 55%, var(--sun) 55%);
+    display: inline-block;
+  }
+  .logo span { color: var(--teal); }
+  nav ul { display: flex; gap: 26px; list-style: none; align-items: center; }
+  nav a { text-decoration: none; color: var(--ink-soft); font-size: 0.92rem; font-weight: 600; }
+  nav a:hover { color: var(--teal); }
+  .btn {
+    display: inline-block;
+    background: var(--coral);
+    color: #fff; text-decoration: none;
+    font-weight: 700;
+    padding: 12px 26px;
+    border-radius: 999px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 6px 18px rgba(242, 112, 79, 0.35);
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(242, 112, 79, 0.45); }
+  .btn.ghost {
+    background: transparent; color: var(--teal);
+    border: 2px solid var(--teal); box-shadow: none;
+  }
+  .btn.small { padding: 9px 20px; font-size: 0.88rem; }
+  .nav-toggle { display: none; }
+
+  /* Hero */
+  .hero { padding: 96px 0 100px; overflow: hidden; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px; align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    margin-bottom: 22px;
+  }
+  .hero h1 .hl {
+    background: linear-gradient(transparent 62%, var(--sun) 62%);
+  }
+  .hero p { color: var(--ink-soft); margin-bottom: 32px; max-width: 520px; }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-art {
+    position: relative;
+    aspect-ratio: 1 / 1;
+  }
+  .blob {
+    position: absolute; border-radius: 50%;
+  }
+  .hero-badge {
+    position: absolute;
+    background: var(--paper);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 12px 18px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .hero-badge small { display: block; font-weight: 500; color: var(--ink-soft); }
+
+  /* Stats strip */
+  .strip {
+    background: var(--teal);
+    color: #fff;
+    padding: 34px 0;
+  }
+  .strip .wrap {
+    display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  }
+  .strip .stat { text-align: center; flex: 1; min-width: 160px; }
+  .strip .num { font-size: 1.7rem; font-weight: 800; }
+  .strip .label { font-size: 0.85rem; opacity: 0.85; }
+
+  /* Problem */
+  .problems { background: var(--cream); }
+  .cards3 {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 44px;
+  }
+  .card {
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 30px 26px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(229, 220, 201, 0.6);
+  }
+  .card .emoji { font-size: 2rem; margin-bottom: 12px; }
+  .card h3 { font-size: 1.08rem; margin-bottom: 10px; line-height: 1.5; }
+  .card p { font-size: 0.92rem; color: var(--ink-soft); }
+
+  /* Philosophy */
+  .philosophy { background: var(--sand); }
+  .phil-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 48px;
+  }
+  .phil {
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 34px 28px;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .phil .no {
+    position: absolute; top: -16px; left: 24px;
+    background: var(--coral); color: #fff;
+    width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-weight: 800;
+  }
+  .phil h3 { margin: 12px 0 12px; font-size: 1.12rem; line-height: 1.5; }
+  .phil p { font-size: 0.92rem; color: var(--ink-soft); }
+  .phil .tag {
+    display: inline-block; margin-top: 14px;
+    font-size: 0.75rem; font-weight: 700;
+    background: var(--coral-soft); color: var(--coral);
+    padding: 4px 12px; border-radius: 999px;
+  }
+
+  /* Services */
+  .svc-list { margin-top: 56px; display: flex; flex-direction: column; gap: 56px; }
+  .svc {
+    display: grid; grid-template-columns: 0.9fr 1.1fr;
+    gap: 44px; align-items: center;
+  }
+  .svc:nth-child(even) .svc-visual { order: 2; }
+  .svc-visual {
+    border-radius: var(--radius);
+    aspect-ratio: 4 / 3;
+    display: grid; place-items: center;
+    font-size: 4rem;
+    box-shadow: var(--shadow);
+  }
+  .svc .kicker {
+    font-size: 0.8rem; font-weight: 800; letter-spacing: 0.14em;
+    color: var(--teal); margin-bottom: 8px;
+  }
+  .svc h3 { font-size: 1.45rem; margin-bottom: 14px; line-height: 1.5; }
+  .svc p { color: var(--ink-soft); font-size: 0.96rem; margin-bottom: 14px; }
+  .svc ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .svc li {
+    font-size: 0.92rem; padding-left: 28px; position: relative;
+  }
+  .svc li::before {
+    content: "✓"; position: absolute; left: 0; top: 0;
+    color: var(--coral); font-weight: 800;
+  }
+
+  /* Method */
+  .method { background: var(--teal); color: #fff; }
+  .method .eyebrow { color: var(--sun); }
+  .method .lead { color: rgba(255, 255, 255, 0.82); }
+  .method-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 20px; margin-top: 48px;
+  }
+  .mcard {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius);
+    padding: 28px 26px;
+  }
+  .mcard h3 { font-size: 1.05rem; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+  .mcard p { font-size: 0.9rem; color: rgba(255, 255, 255, 0.82); }
+  .mcard .mi { font-size: 1.4rem; }
+
+  /* Pricing */
+  .pricing { background: var(--cream); }
+  .price-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 48px; align-items: stretch;
+  }
+  .price {
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 36px 30px;
+    box-shadow: var(--shadow);
+    display: flex; flex-direction: column;
+    border: 1px solid rgba(229, 220, 201, 0.6);
+    position: relative;
+  }
+  .price.featured { border: 2px solid var(--coral); }
+  .price .pop {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--coral); color: #fff;
+    font-size: 0.75rem; font-weight: 800;
+    padding: 4px 16px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .price h3 { font-size: 1.1rem; margin-bottom: 6px; }
+  .price .for { font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 18px; }
+  .price .amount { font-size: 2rem; font-weight: 800; color: var(--teal); }
+  .price .amount small { font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
+  .price ul { list-style: none; margin: 20px 0 26px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .price li { font-size: 0.88rem; padding-left: 26px; position: relative; color: var(--ink-soft); }
+  .price li::before { content: "✓"; position: absolute; left: 0; color: var(--coral); font-weight: 800; }
+  .price .btn { text-align: center; }
+  .price-note { text-align: center; font-size: 0.8rem; color: var(--ink-soft); margin-top: 20px; }
+
+  /* Voices */
+  .voices { background: var(--sand); }
+  .voice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; }
+  .voice {
+    background: var(--paper); border-radius: var(--radius);
+    padding: 28px 26px; box-shadow: var(--shadow);
+  }
+  .voice p { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 16px; }
+  .voice .who { display: flex; align-items: center; gap: 12px; font-size: 0.82rem; font-weight: 700; }
+  .voice .avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 1.2rem;
+    background: var(--coral-soft);
+  }
+  .voice .who small { display: block; font-weight: 500; color: var(--ink-soft); }
+
+  /* FAQ */
+  .faq-list { max-width: 760px; margin: 44px auto 0; display: flex; flex-direction: column; gap: 14px; }
+  details {
+    background: var(--paper); border-radius: 14px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(229, 220, 201, 0.6);
+    overflow: hidden;
+  }
+  summary {
+    cursor: pointer; padding: 20px 24px;
+    font-weight: 700; font-size: 0.95rem;
+    list-style: none; position: relative; padding-right: 52px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "＋"; position: absolute; right: 22px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--coral); font-weight: 800; font-size: 1.1rem;
+    transition: transform 0.2s ease;
+  }
+  details[open] summary::after { content: "−"; }
+  details .a { padding: 0 24px 22px; font-size: 0.9rem; color: var(--ink-soft); }
+
+  /* CTA */
+  .cta {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+    color: #fff; text-align: center;
+    border-radius: 28px;
+    padding: 72px 32px;
+    margin: 0 24px;
+    max-width: 1080px;
+  }
+  @media (min-width: 1128px) { .cta { margin: 0 auto; } }
+  .cta h2 { margin-bottom: 14px; }
+  .cta p { color: rgba(255, 255, 255, 0.85); max-width: 560px; margin: 0 auto 32px; }
+  .cta .btn { background: var(--sun); color: var(--ink); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+  .cta-section { padding: 88px 0; }
+
+  /* Footer */
+  footer {
+    background: var(--ink);
+    color: rgba(255, 255, 255, 0.75);
+    padding: 56px 0 32px;
+    font-size: 0.86rem;
+  }
+  .foot-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 32px; margin-bottom: 40px;
+  }
+  footer .logo { color: #fff; margin-bottom: 12px; }
+  footer h4 { color: #fff; font-size: 0.9rem; margin-bottom: 14px; }
+  footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  footer a { color: rgba(255, 255, 255, 0.75); text-decoration: none; }
+  footer a:hover { color: #fff; }
+  .copy { border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 24px; text-align: center; font-size: 0.78rem; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    section { padding: 64px 0; }
+    .hero { padding: 64px 0; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-art { max-width: 380px; margin: 0 auto; }
+    .cards3, .phil-grid, .price-grid, .voice-grid, .method-grid { grid-template-columns: 1fr; }
+    .svc, .svc:nth-child(even) { grid-template-columns: 1fr; }
+    .svc:nth-child(even) .svc-visual { order: 0; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    nav ul { display: none; }
+    .nav-toggle {
+      display: block; background: none; border: none;
+      font-size: 1.6rem; cursor: pointer; color: var(--ink);
+    }
+    nav.open ul {
+      display: flex; flex-direction: column;
+      position: absolute; top: 68px; left: 0; right: 0;
+      background: var(--cream); padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+      align-items: flex-start;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark"></span>Edu<span>Plus</span></a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#philosophy">私たちの考え</a></li>
+        <li><a href="#services">サービス</a></li>
+        <li><a href="#method">メソッド</a></li>
+        <li><a href="#pricing">料金</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+        <li><a class="btn small" href="#contact">無料相談</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="メニュー" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Heritage Language &amp; Culture EdTech</span>
+      <h1>ことばの根っこを、<br><span class="hl">あそぶように</span>育てる。</h1>
+      <p>
+        EduPlus（エデュプラス）は、海外で育つバイリンガルの子どもたちが、母語・継承語とその文化を
+        「勉強」ではなく「夢中になれる体験」として学べる場とツールを提供します。
+        学習科学・心理学・行動経済学の知見と、歌や行事といった伝統的な学びを、
+        デジタルの力でひとつに編みなおします。
+      </p>
+      <div class="hero-cta">
+        <a class="btn" href="#contact">無料体験に申し込む</a>
+        <a class="btn ghost" href="#services">サービスを見る</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="blob" style="width:78%;height:78%;left:11%;top:11%;background:linear-gradient(135deg,#0e6e5c,#199d84);"></div>
+      <div class="blob" style="width:34%;height:34%;left:-2%;top:52%;background:var(--sun);"></div>
+      <div class="blob" style="width:26%;height:26%;right:0;top:2%;background:var(--coral);"></div>
+      <div style="position:absolute;inset:0;display:grid;place-items:center;font-size:5rem;">🌱📚</div>
+      <div class="hero-badge" style="left:-8px;top:18%;">🗣️ 発話量 2.4倍<small>AIストーリー利用家庭*</small></div>
+      <div class="hero-badge" style="right:-8px;bottom:12%;">🌏 24か国<small>世界中の仲間とつながる</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats strip -->
+<div class="strip">
+  <div class="wrap">
+    <div class="stat"><div class="num">1,200+</div><div class="label">学習中のファミリー</div></div>
+    <div class="stat"><div class="num">24か国</div><div class="label">参加国・地域</div></div>
+    <div class="stat"><div class="num">93%</div><div class="label">「学びが続いている」と回答した保護者*</div></div>
+    <div class="stat"><div class="num">4.8/5</div><div class="label">保護者満足度*</div></div>
+  </div>
+</div>
+
+<!-- Problems -->
+<section class="problems">
+  <div class="wrap center">
+    <span class="eyebrow">Why</span>
+    <h2>「続かない」のは、子どものせいでも、<br>親のせいでもありません。</h2>
+    <p class="lead">
+      海外での母語・継承語育児には、構造的なむずかしさがあります。
+      EduPlusは、その一つひとつに学習科学の視点からアプローチします。
+    </p>
+    <div class="cards3" style="text-align:left;">
+      <div class="card">
+        <div class="emoji">😔</div>
+        <h3>「勉強」になった瞬間、嫌いになる</h3>
+        <p>ドリルや暗記中心の学習は、現地校との両立の中で子どもの負担になりがち。「ことば＝つらいもの」という記憶が残ると、学びは止まってしまいます。</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🏠</div>
+        <h3>家庭の外に、話す機会がない</h3>
+        <p>家庭内だけでは語彙も発話量も伸び悩みます。同じルーツを持つ仲間や、夢中で話したくなる相手・テーマとの出会いが必要です。</p>
+      </div>
+      <div class="card">
+        <div class="emoji">😞</div>
+        <h3>保護者が孤独に抱え込んでしまう</h3>
+        <p>「私の教え方が悪いのでは」と一人で悩む保護者は少なくありません。長く続けるには、子どもだけでなく親を支える仕組みが欠かせません。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Philosophy -->
+<section class="philosophy" id="philosophy">
+  <div class="wrap center">
+    <span class="eyebrow">Our Philosophy</span>
+    <h2>完璧なバイリンガルより、<br>「自分のルーツが好き」な子に。</h2>
+    <p class="lead">
+      私たちが目指すのは、テストの点数ではありません。子どもが自分のことばと文化に誇りを持ち、
+      それを一生の財産として使いこなせるようになること。そのために、3つの原則を貫きます。
+    </p>
+    <div class="phil-grid" style="text-align:left;">
+      <div class="phil">
+        <div class="no">1</div>
+        <h3>ことばを学ぶ、ではなく<br>「ことばで」学ぶ</h3>
+        <p>文法や語彙を教え込むのではなく、恐竜、宇宙、料理、ゲーム制作——子どもが夢中になれるテーマを母語で探究します。好奇心が先、ことばはあとから自然についてきます。</p>
+        <span class="tag">学習科学 × 内発的動機づけ</span>
+      </div>
+      <div class="phil">
+        <div class="no">2</div>
+        <h3>伝統の知恵 ×<br>テクノロジーの新しさ</h3>
+        <p>季節の歌、行事、昔話、対話——古くから続く学びの型には理由があります。それをAIとデジタルで再構築し、世界のどこにいても届く形にします。技術は主役ではなく、学びの黒子です。</p>
+        <span class="tag">伝統的手法 × EdTech</span>
+      </div>
+      <div class="phil">
+        <div class="no">3</div>
+        <h3>子どもと保護者、<br>両方を支える</h3>
+        <p>継承語育児は長い旅です。行動経済学の「ナッジ」を活用し、保護者が肩の力を抜いて続けられる小さな習慣づくりと、悩みを分かち合えるコミュニティを提供します。</p>
+        <span class="tag">行動経済学 × 保護者ケア</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Services</span>
+      <h2>4つのサービスで、家庭の学びをまるごと支える</h2>
+      <p class="lead">単発のアプリでも、教室だけでもありません。「体験」「ツール」「習慣」「仲間」を組み合わせた学びのエコシステムです。</p>
+    </div>
+    <div class="svc-list">
+
+      <div class="svc">
+        <div class="svc-visual" style="background:linear-gradient(135deg,#e8f5f1,#d1ebe3);">🔭</div>
+        <div>
+          <div class="kicker">01 — EXPLORE CLUB</div>
+          <h3>探究クラブ：母語で夢中になるオンラインの居場所</h3>
+          <p>
+            サイエンス、アート、物語づくり、日本の行事や食文化——年齢と興味に合わせてアラカルトで選べるオンライン講座＆クラブ活動。
+            世界中の同じルーツを持つ仲間と、母語で語り合いながら探究します。
+          </p>
+          <ul>
+            <li>「日本語を学ぶ」ではなく「日本語で学ぶ」プロジェクト型</li>
+            <li>少人数ライブクラス＋いつでも参加できるクラブコミュニティ</li>
+            <li>季節の歌・行事・昔話で文化を体験として吸収</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="svc">
+        <div class="svc-visual" style="background:linear-gradient(135deg,#fdeee8,#fbd9cc);">🤖</div>
+        <div>
+          <div class="kicker">02 — STORY AI</div>
+          <h3>対話型AIストーリー：話すほど、物語が変わる</h3>
+          <p>
+            3〜9歳向けの音声対話型ストーリーテリングアプリ。キャラクターに話しかけると、子どもの返事で物語の展開が変わります。
+            AIは答えを教えるのではなく、ソクラテス式に「問いかける」設計。家庭での発話量を、あそびの中で自然に増やします。
+          </p>
+          <ul>
+            <li>音声認識AIとの会話で「多聴・多話」を実現</li>
+            <li>教えずに問いかける、無限の忍耐力を持つAIパートナー</li>
+            <li>物語と連動した手を動かすアクティビティキット（紙・工作）も提供</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="svc">
+        <div class="svc-visual" style="background:linear-gradient(135deg,#fdf3dc,#f9e5b3);">💌</div>
+        <div>
+          <div class="kicker">03 — FAMILY NUDGE</div>
+          <h3>ペアレントナッジ：日常を学びに変える、週3回のメッセージ</h3>
+          <p>
+            アプリのダウンロードも準備も不要。保護者のスマホに「夕食の買い物で、野菜の名前を母語で3つ探してみましょう」といった、
+            今日からできる具体的なヒントを配信。行動経済学のナッジ理論で、無理なく続く家庭の言語習慣をつくります。
+          </p>
+          <ul>
+            <li>SMS/LINEで届くから、忙しくても続けられる</li>
+            <li>子どもの年齢・言語レベルに合わせてパーソナライズ</li>
+            <li>バイリンガル育児セミナー・保護者コミュニティと連動</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="svc">
+        <div class="svc-visual" style="background:linear-gradient(135deg,#e9ecf7,#d5dbf0);">💚</div>
+        <div>
+          <div class="kicker">04 — ROOTS &amp; SEL</div>
+          <h3>ルーツ＆こころのカリキュラム：アイデンティティを育てる</h3>
+          <p>
+            「完璧さではなく、つながり」を核に、子どもが自分のルーツに誇りを持てる文化肯定的カリキュラムを提供。
+            心理学に基づく社会情動学習（SEL）で、自己肯定感や他者との関係づくりも、家族みんなで学びます。
+          </p>
+          <ul>
+            <li>学習科学に基づく文化肯定的（culturally affirming）教材</li>
+            <li>思考→行動→感情のサイクルを活かしたSELレッスン</li>
+            <li>教育機関・補習校向けのカリキュラム提供も実施</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Method -->
+<section class="method" id="method">
+  <div class="wrap center">
+    <span class="eyebrow">The EduPlus Method</span>
+    <h2>古い知恵と新しい科学を、ひとつの学びに。</h2>
+    <p class="lead">
+      すべてのサービスは、研究に裏づけられた4つの設計原則の上につくられています。
+    </p>
+    <div class="method-grid" style="text-align:left;">
+      <div class="mcard">
+        <h3><span class="mi">🧠</span>認知科学 — 概念をいじりながら学ぶ</h3>
+        <p>丸暗記や一方向の動画講義を排除。手と口を動かし、試行錯誤しながら概念そのものを理解する「Learn by doing」を全教材の基本設計にしています。</p>
+      </div>
+      <div class="mcard">
+        <h3><span class="mi">💬</span>ソクラテス式問答 — 教えずに、問う</h3>
+        <p>AIチューターも講師も、答えを与えるのではなく問いを返します。テクノロジーを使いながら、子ども自身の思考力を決して奪わないための設計です。</p>
+      </div>
+      <div class="mcard">
+        <h3><span class="mi">🎏</span>文化の型 — 歌・行事・物語から学ぶ</h3>
+        <p>季節の歌や年中行事、昔話といった伝統的な学びの型は、記憶と感情を結びつける優れた学習装置です。文化そのものを教材にします。</p>
+      </div>
+      <div class="mcard">
+        <h3><span class="mi">🌿</span>行動経済学 — 意志力ではなく、仕組みで続ける</h3>
+        <p>「頑張って続ける」は長続きしません。ナッジ、習慣の積み上げ、小さな成功体験の設計で、家庭が無理なく学びを続けられる環境をつくります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing" id="pricing">
+  <div class="wrap center">
+    <span class="eyebrow">Pricing</span>
+    <h2>ご家庭のペースで選べる料金プラン</h2>
+    <p class="lead">すべてのプランに、保護者コミュニティへの参加と入会前の無料カウンセリングが含まれます。</p>
+    <div class="price-grid" style="text-align:left;">
+      <div class="price">
+        <h3>スターター</h3>
+        <div class="for">まずは家庭の習慣づくりから</div>
+        <div class="amount">¥1,900<small> /月</small></div>
+        <ul>
+          <li>ペアレントナッジ（週3回配信）</li>
+          <li>対話型AIストーリー（月5話）</li>
+          <li>保護者コミュニティ参加</li>
+          <li>月1回のバイリンガル育児セミナー</li>
+        </ul>
+        <a class="btn ghost" href="#contact">無料で試す</a>
+      </div>
+      <div class="price featured">
+        <div class="pop">いちばん人気</div>
+        <h3>スタンダード</h3>
+        <div class="for">ツールと仲間で学びを本格化</div>
+        <div class="amount">¥9,800<small> /月</small></div>
+        <ul>
+          <li>スターターの全内容</li>
+          <li>探究クラブ（ライブクラス 月4回）</li>
+          <li>対話型AIストーリー 使い放題</li>
+          <li>ルーツ＆SELカリキュラム</li>
+          <li>季節のアクティビティキット（年4回）</li>
+        </ul>
+        <a class="btn" href="#contact">無料体験に申し込む</a>
+      </div>
+      <div class="price">
+        <h3>プレミアム</h3>
+        <div class="for">一人ひとりに合わせた伴走型</div>
+        <div class="amount">¥19,800<small> /月</small></div>
+        <ul>
+          <li>スタンダードの全内容</li>
+          <li>ライブクラス受け放題</li>
+          <li>専任ラーニングコーチによる個別面談（月1回）</li>
+          <li>学びの記録レポートと学習設計の提案</li>
+        </ul>
+        <a class="btn ghost" href="#contact">相談してみる</a>
+      </div>
+    </div>
+    <p class="price-note">※ 価格は税込。年払いで2か月分お得になります。教育機関・補習校向けプランは別途お問い合わせください。</p>
+  </div>
+</section>
+
+<!-- Voices -->
+<section class="voices">
+  <div class="wrap center">
+    <span class="eyebrow">Voices</span>
+    <h2>世界のファミリーの声</h2>
+    <div class="voice-grid" style="text-align:left;">
+      <div class="voice">
+        <p>「日本語の勉強はいや！」と言っていた娘が、探究クラブの恐竜プロジェクトに夢中になり、気づけば毎週日本語で発表しています。「学ばせる」のをやめたら、学ぶようになりました。</p>
+        <div class="who"><span class="avatar">🇩🇪</span><span>ドイツ在住・8歳の保護者<small>探究クラブ／スタンダード</small></span></div>
+      </div>
+      <div class="voice">
+        <p>AIストーリーのキャラクターに、息子が自分から日本語で話しかけているのを見て驚きました。私が相手をできない時間も、あそびながら発話が増えているのが分かります。</p>
+        <div class="who"><span class="avatar">🇺🇸</span><span>アメリカ在住・5歳の保護者<small>Story AI／スターター</small></span></div>
+      </div>
+      <div class="voice">
+        <p>週3回のナッジメッセージに何度も救われました。「ちゃんと教えなきゃ」と力んでいた自分が、日常の中の小さな一言を楽しめるように。親の心が軽くなると、続くんですね。</p>
+        <div class="who"><span class="avatar">🇦🇺</span><span>オーストラリア在住・4歳と7歳の保護者<small>Family Nudge</small></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap center">
+    <span class="eyebrow">FAQ</span>
+    <h2>よくある質問</h2>
+    <div class="faq-list" style="text-align:left;">
+      <details>
+        <summary>対象年齢は何歳からですか？</summary>
+        <div class="a">対話型AIストーリーは3歳から、探究クラブは5歳〜12歳を中心にクラスを編成しています。ペアレントナッジは0歳のご家庭からご利用いただけます。年齢だけでなく言語レベルに合わせたクラス提案を無料カウンセリングで行います。</div>
+      </details>
+      <details>
+        <summary>子どもの母語レベルが低くても参加できますか？</summary>
+        <div class="a">はい。私たちは「完璧さではなく、つながり」を大切にしています。ミックスレベルでの参加を前提にクラスを設計しており、間違いを恐れず話せる雰囲気づくりを最優先にしています。まずは理解中心の参加から始めるお子さまも多くいます。</div>
+      </details>
+      <details>
+        <summary>時差があっても参加できますか？</summary>
+        <div class="a">ライブクラスは欧州・北米・アジア＝オセアニアの3つの時間帯で開講しています。また、AIストーリーやクラブのコミュニティ活動、ナッジ配信は時差に関係なくご利用いただけます。</div>
+      </details>
+      <details>
+        <summary>日本語以外の継承語にも対応していますか？</summary>
+        <div class="a">現在は日本語を中心に提供しており、カリキュラムの設計思想（文化肯定的アプローチ）は多言語展開を前提としています。他言語での提供時期はニュースレターでお知らせします。</div>
+      </details>
+      <details>
+        <summary>AIが子どもに使われることに不安があります。</summary>
+        <div class="a">当社のAIは「答えを教えない・問いかける」設計で、子どもの思考の代行はしません。会話データは学習目的の分析にのみ利用し、保護者はいつでも記録の確認・削除ができます。スクリーンタイムに配慮し、紙のアクティビティキットなど画面外の学びと必ずセットで設計しています。</div>
+      </details>
+      <details>
+        <summary>途中で解約できますか？</summary>
+        <div class="a">はい、月額プランはいつでも解約できます。解約金はありません。長い旅だからこそ、ご家庭のペースで出入りできることが大切だと考えています。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section" id="contact">
+  <div class="cta">
+    <span class="eyebrow" style="color:var(--sun);">Free Counseling</span>
+    <h2>まずは、お子さまの「今」を聞かせてください。</h2>
+    <p>
+      無料オンラインカウンセリング（30分）で、お子さまの年齢・言語環境・興味に合わせた学びのプランをご提案します。
+      勧誘は行いません。継承語育児の悩み相談だけでも歓迎です。
+    </p>
+    <a class="btn" href="mailto:hello@eduplus.example">無料カウンセリングを予約する</a>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top"><span class="logo-mark"></span>Edu<span style="color:var(--sun);">Plus</span></a>
+        <p>ことばの根っこを、あそぶように育てる。<br>バイリンガルの子どもと家族のための学びのエコシステム。</p>
+      </div>
+      <div>
+        <h4>サービス</h4>
+        <ul>
+          <li><a href="#services">探究クラブ</a></li>
+          <li><a href="#services">対話型AIストーリー</a></li>
+          <li><a href="#services">ペアレントナッジ</a></li>
+          <li><a href="#services">ルーツ＆SEL</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>EduPlusについて</h4>
+        <ul>
+          <li><a href="#philosophy">私たちの考え</a></li>
+          <li><a href="#method">メソッド</a></li>
+          <li><a href="#pricing">料金プラン</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>お問い合わせ</h4>
+        <ul>
+          <li><a href="mailto:hello@eduplus.example">hello@eduplus.example</a></li>
+          <li><a href="#contact">無料カウンセリング</a></li>
+          <li><a href="#top">ニュースレター登録</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      * 数値・お客様の声はサイト制作用のサンプルです。&nbsp;|&nbsp; © 2026 EduPlus Inc. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
